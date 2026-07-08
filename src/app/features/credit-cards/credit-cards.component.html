@@ -1,0 +1,239 @@
+<div class="page-header">
+  <h2>Cartoes de Credito</h2>
+  <div class="header-actions">
+    <button pButton type="button" label="Novo Cartao" icon="pi pi-plus" (click)="openModal()"></button>
+  </div>
+</div>
+
+<div class="filters">
+  <app-month-filter (filterChange)="onMonthFilterChange($event)"></app-month-filter>
+</div>
+
+<p-dialog [(visible)]="showModal" [header]="editingCardId ? 'Editar Cartao' : 'Novo Cartao'" [modal]="true"
+  [closable]="true" [draggable]="false" [resizable]="false" styleClass="credit-card-dialog" (onHide)="cancelEdit()">
+  <div class="modal-form">
+    <div class="modal-field">
+      <label for="card-name">Nome</label>
+      <input id="card-name" type="text" [(ngModel)]="form.name" />
+    </div>
+
+    <div class="modal-field">
+      <label for="card-bank">Banco</label>
+      <select id="card-bank" [(ngModel)]="form.bankId">
+        <option *ngFor="let bank of banks" [value]="bank.id">{{ bank.name }}</option>
+      </select>
+    </div>
+
+    <div class="modal-field">
+      <label for="card-brand">Bandeira</label>
+      <input id="card-brand" type="text" [(ngModel)]="form.brand" />
+    </div>
+
+    <div class="modal-field">
+      <label for="card-last-four">Ultimos 4 digitos</label>
+      <input id="card-last-four" type="text" maxlength="4" [(ngModel)]="form.lastFourDigits" />
+    </div>
+
+    <div class="modal-field">
+      <label for="card-limit">Limite</label>
+      <input id="card-limit" type="number" min="0.01" step="0.01" [(ngModel)]="form.creditLimit" />
+    </div>
+
+    <div class="modal-field-row">
+      <div class="modal-field">
+        <label for="card-closing-day">Fechamento</label>
+        <input id="card-closing-day" type="number" min="1" max="31" [(ngModel)]="form.closingDay" />
+      </div>
+      <div class="modal-field">
+        <label for="card-due-day">Vencimento</label>
+        <input id="card-due-day" type="number" min="1" max="31" [(ngModel)]="form.dueDay" />
+      </div>
+    </div>
+  </div>
+
+  <p-footer>
+    <button pButton type="button" [label]="editingCardId ? 'Atualizar' : 'Salvar'"
+      [icon]="editingCardId ? 'pi pi-pencil' : 'pi pi-check'" (click)="saveCard()"></button>
+    <button pButton type="button" label="Cancelar" icon="pi pi-times" class="p-button-secondary"
+      (click)="cancelEdit()"></button>
+  </p-footer>
+</p-dialog>
+
+<p-dialog [(visible)]="showExpenseModal" header="Nova Compra no Cartao" [modal]="true" [closable]="true"
+  [draggable]="false" [resizable]="false" styleClass="credit-card-dialog" (onHide)="cancelExpense()">
+  <div class="modal-form">
+    <div class="modal-field">
+      <label for="expense-date">Data da compra</label>
+      <input id="expense-date" type="date" [(ngModel)]="expenseForm.purchaseDate" />
+    </div>
+
+    <div class="modal-field">
+      <label for="expense-description">Descricao</label>
+      <input id="expense-description" type="text" [(ngModel)]="expenseForm.description" />
+    </div>
+
+    <div class="modal-field">
+      <label for="expense-amount">Valor</label>
+      <input id="expense-amount" type="number" min="0.01" step="0.01" [(ngModel)]="expenseForm.amount" />
+    </div>
+
+    <div class="modal-field">
+      <label for="expense-installments">Parcelas</label>
+      <input id="expense-installments" type="number" min="1" max="48" [(ngModel)]="expenseForm.installmentCount" />
+    </div>
+  </div>
+
+  <p-footer>
+    <button pButton type="button" label="Salvar Compra" icon="pi pi-check" (click)="saveExpense()"></button>
+    <button pButton type="button" label="Cancelar" icon="pi pi-times" class="p-button-secondary"
+      (click)="cancelExpense()"></button>
+  </p-footer>
+</p-dialog>
+
+<p-dialog [(visible)]="showPaymentModal" header="Pagar Fatura" [modal]="true" [closable]="true" [draggable]="false"
+  [resizable]="false" styleClass="credit-card-dialog" (onHide)="cancelPayment()">
+  <div class="modal-form">
+    <div class="modal-field">
+      <label for="payment-wallet">Carteira de pagamento</label>
+      <select id="payment-wallet" [(ngModel)]="paymentForm.walletId">
+        <option *ngFor="let wallet of wallets" [value]="wallet.id">{{ wallet.name }}</option>
+      </select>
+    </div>
+
+    <div class="modal-field">
+      <label for="payment-category">Categoria (despesa)</label>
+      <select id="payment-category" [(ngModel)]="paymentForm.categoryId">
+        <option *ngFor="let category of expenseCategories" [value]="category.id">{{ category.name }}</option>
+      </select>
+    </div>
+
+    <div class="modal-field">
+      <label for="payment-date">Data do pagamento</label>
+      <input id="payment-date" type="date" [(ngModel)]="paymentForm.paymentDate" />
+    </div>
+
+    <div class="modal-field">
+      <label for="payment-amount">Valor</label>
+      <input id="payment-amount" type="number" min="0.01" step="0.01" [(ngModel)]="paymentForm.amount" />
+    </div>
+
+    <div class="modal-field">
+      <label for="payment-description">Descricao (opcional)</label>
+      <input id="payment-description" type="text" [(ngModel)]="paymentForm.description" />
+    </div>
+  </div>
+
+  <p-footer>
+    <button pButton type="button" label="Confirmar Pagamento" icon="pi pi-check" class="p-button-success"
+      (click)="payInvoice()"></button>
+    <button pButton type="button" label="Cancelar" icon="pi pi-times" class="p-button-secondary"
+      (click)="cancelPayment()"></button>
+  </p-footer>
+</p-dialog>
+
+<p-table [value]="cards" [loading]="loading" [paginator]="true" [rows]="10" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col">Cartao</th>
+      <th scope="col">Banco</th>
+      <th scope="col">Limite</th>
+      <th scope="col">Acoes</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-card>
+    <tr [class.selected-row]="card.id === selectedCardId">
+      <td>
+        <div class="card-title">{{ card.name }}</div>
+        <small>{{ card.brand || "Sem bandeira" }} • Final {{ card.lastFourDigits || "----" }}</small>
+      </td>
+      <td>{{ card.bankName }}</td>
+      <td>{{ card.creditLimit | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td class="card-actions">
+
+        <button pButton type="button" icon="pi pi-pencil" class="p-button-text p-button-sm"
+          (click)="startEdit(card)"></button>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm"
+          (click)="deleteCard(card.id)"></button>
+        <button pButton type="button" [label]="isPanelExpanded(card.id) ? 'Recolher' : 'Expandir'"
+          [icon]="isPanelExpanded(card.id) ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+          class="p-button-sm p-button-text" (click)="selectCard(card.id)"></button>
+      </td>
+    </tr>
+    <tr *ngIf="isPanelExpanded(card.id)">
+      <td colspan="4" class="panel-cell">
+        <p-panel [toggleable]="false" [header]="'Detalhes do cartão: ' + card.name" styleClass="card-panel-content">
+          <div class="panel-summary">
+            <span>Fechamento: dia {{ card.closingDay }}</span>
+            <span>Vencimento: dia {{ card.dueDay }}</span>
+          </div>
+
+          <small class="error" *ngIf="panelErrorByCardId[card.id]">{{ panelErrorByCardId[card.id] }}</small>
+
+          <div class="invoice-section">
+            <h3>Faturas do Cartao</h3>
+            <p-table [value]="getInvoices(card.id)" [loading]="loadingPanelByCardId[card.id]" responsiveLayout="scroll">
+              <ng-template pTemplate="header">
+    <tr>
+      <th scope="col">Referencia</th>
+      <th scope="col">Periodo</th>
+      <th scope="col">Vencimento</th>
+      <th scope="col">Valor</th>
+      <th scope="col">Status</th>
+      <th scope="col">Acoes</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-invoice>
+    <tr [class.selected-row]="invoice.id === getSelectedInvoiceId(card.id)" tabindex="0"
+      (click)="selectInvoice(card.id, invoice.id)" (keydown.enter)="selectInvoice(card.id, invoice.id)"
+      (keydown.space)="selectInvoice(card.id, invoice.id); $event.preventDefault()">
+      <td>{{ invoice.referenceMonth }}/{{ invoice.referenceYear }}</td>
+      <td>{{ invoice.periodStart }} ate {{ invoice.periodEnd }}</td>
+      <td>{{ invoice.dueDate }}</td>
+      <td>{{ invoice.totalAmount | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td>
+        <span [ngClass]="getInvoiceStatusClass(invoice.status)">{{ getInvoiceStatusLabel(invoice.status) }}</span>
+      </td>
+      <td>
+        <button pButton type="button" label="Pagar" icon="pi pi-money-bill" class="p-button-sm p-button-success"
+          [disabled]="invoice.status === 'PAID'" (click)="openPaymentModal(invoice); $event.stopPropagation()"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+</div>
+
+<div class="invoice-section">
+  <div class="page-header">
+
+    <h3>Lancamentos da Fatura</h3>
+    <button pButton type="button" label="Novo Lancamento" icon="pi pi-shopping-cart" class="p-button-sm p-button-help"
+      (click)="openExpenseModalForCard(card.id)"></button>
+  </div>
+  <p-table [value]="getSelectedInvoiceExpenses(card.id)" [loading]="loadingPanelByCardId[card.id]"
+    responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th scope="col">Data</th>
+        <th scope="col">Descricao</th>
+        <th scope="col">Compra</th>
+        <th scope="col">Parcela</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-expense>
+      <tr>
+        <td>{{ expense.purchaseDate }}</td>
+        <td>{{ expense.description || "-" }}</td>
+        <td>{{ expense.totalAmount | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+        <td>
+          {{ expense.installmentNumber }}/{{ expense.installmentCount }}
+          ({{ expense.installmentAmount | currency:"BRL":"symbol":"1.2-2":"pt-BR" }})
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+</p-panel>
+</td>
+</tr>
+</ng-template>
+</p-table>

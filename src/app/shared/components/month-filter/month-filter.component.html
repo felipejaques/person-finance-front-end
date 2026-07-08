@@ -1,0 +1,16 @@
+<div class="month-filter">
+  <label for="month-filter-month">Mes</label>
+  <select id="month-filter-month" [(ngModel)]="selectedMonth" (change)="onMonthChange()">
+    <option *ngFor="let month of monthOptions" [value]="month.value">{{ month.label }}</option>
+  </select>
+<!-- 
+  <label for="month-filter-year">Ano</label>
+  <input
+    id="month-filter-year"
+    type="number"
+    [min]="minYear"
+    [max]="maxYear"
+    [(ngModel)]="selectedYear"
+    (change)="onYearChange()"
+  /> -->
+</div>

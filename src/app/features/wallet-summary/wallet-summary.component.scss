@@ -1,0 +1,58 @@
+.page-header {
+  margin-bottom: 1rem;
+}
+
+.summary-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.month-filter-wrapper {
+  min-width: 21rem;
+}
+
+:host ::ng-deep .month-filter-wrapper .month-filter select,
+:host ::ng-deep .month-filter-wrapper .month-filter input {
+  background-color: #ffffff;
+  color: #1f2937;
+  border: 1px solid #c8cdd5;
+}
+
+.total-card {
+  min-width: 240px;
+}
+
+.total-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.error {
+  color: #b00020;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.current-value {
+  font-weight: 700;
+}
+
+.credit-card-section {
+  margin-top: 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+
+  h3 {
+    margin: 0;
+  }
+}

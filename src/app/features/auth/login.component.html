@@ -1,0 +1,18 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-logo">
+      <i class="pi pi-wallet"></i>
+    </div>
+    <h1 class="login-title">Finanças Pessoais</h1>
+    <p class="login-subtitle">Faça login para continuar</p>
+
+    <div class="login-button-wrapper">
+      <div #googleBtn></div>
+    </div>
+
+    <p *ngIf="loading" class="login-loading">
+      <i class="pi pi-spin pi-spinner"></i> Autenticando...
+    </p>
+
+  </div>
+</div>

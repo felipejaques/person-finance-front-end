@@ -1,0 +1,30 @@
+<div class="page-header">
+  <h2>Bancos</h2>
+</div>
+
+<div class="form-grid">
+  <input pInputText type="text" placeholder="Codigo" [(ngModel)]="form.code" />
+  <input pInputText type="text" placeholder="Nome" [(ngModel)]="form.name" />
+  <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="createBank()"></button>
+</div>
+
+<p-table [value]="banks" [paginator]="true" [rows]="10" [loading]="loading" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Codigo</th>
+      <th>Nome</th>
+      <th>Status</th>
+      <th>Acoes</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-bank>
+    <tr>
+      <td>{{ bank.code }}</td>
+      <td>{{ bank.name }}</td>
+      <td>{{ bank.active ? "Ativo" : "Inativo" }}</td>
+      <td>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm" (click)="deleteBank(bank.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

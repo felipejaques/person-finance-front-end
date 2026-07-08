@@ -1,0 +1,51 @@
+<p-toast></p-toast>
+<header class="app-navbar">
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Abrir menu"
+    [attr.aria-expanded]="isMenuOpen"
+    (click)="toggleMenu()"
+  >
+    <i class="pi" [ngClass]="isMenuOpen ? 'pi-times' : 'pi-bars'"></i>
+  </button>
+  <div class="navbar-left">
+    <h1 class="brand">{{ title }}</h1>
+  </div>
+
+
+  <nav class="navbar-menu" [class.open]="isMenuOpen">
+    <a
+      *ngFor="let item of menuItems"
+      [routerLink]="item.routerLink"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: false }"
+      class="menu-link"
+      (click)="closeMenu()"
+    >
+      <i [class]="item.icon"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="user-menu" *ngIf="authService.currentUser">
+    <button class="user-menu-toggle" (click)="toggleUserMenu()" [attr.aria-expanded]="isUserMenuOpen" aria-label="Menu do usuário">
+      <span class="user-name">{{ authService.currentUser.name }}</span>
+      <i class="pi pi-chevron-down"></i>
+    </button>
+    <div class="user-menu-dropdown" [class.open]="isUserMenuOpen">
+      <button class="dropdown-item" (click)="themeService.toggle(); closeUserMenu()">
+        <i [class]="themeService.darkMode ? 'pi pi-sun' : 'pi pi-moon'"></i>
+        <span>{{ themeService.darkMode ? 'Modo Claro' : 'Modo Escuro' }}</span>
+      </button>
+      <button class="dropdown-item logout" (click)="signOut(); closeUserMenu()">
+        <i class="pi pi-sign-out"></i>
+        <span>Sair</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,73 @@
+<div class="page-header">
+  <h2>Resumo</h2>
+</div>
+
+<div class="filters">
+  <app-month-filter (filterChange)="onMonthFilterChange($event)"></app-month-filter>
+</div>
+
+<div class="section-header">
+  <h3>Carteiras Consolidadas</h3>
+  <p-card header="Total Consolidado" class="total-card">
+    <span class="total-value">{{ totalCurrentValue | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</span>
+  </p-card>
+</div>
+
+
+<p-table [value]="summaryItems" [paginator]="true" [rows]="10" [loading]="loading" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col">Carteira</th>
+      <th scope="col">Banco</th>
+      <th scope="col">Saldo Inicial</th>
+      <th scope="col">Total Entradas</th>
+      <th scope="col">Total Saidas</th>
+      <th scope="col">Valor Atual</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-item>
+    <tr>
+      <td>{{ item.walletName }}</td>
+      <td>{{ item.bankName }}</td>
+      <td>{{ item.initialBalance | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td>{{ item.totalIncome | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td>{{ item.totalExpense | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td class="current-value">{{ item.currentValue | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<div class="credit-card-section">
+  <div class="section-header">
+    <h3>Cartoes em Aberto</h3>
+    <p-card header="Faturas em Aberto" class="total-card">
+      <span class="total-value">{{ totalOpenInvoicesAmount | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</span>
+    </p-card>
+  </div>
+
+  <p-table [value]="openCreditCardItems" [loading]="loading" responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th scope="col">Cartao</th>
+        <th scope="col">Banco</th>
+        <th scope="col">Qtd. Faturas Abertas</th>
+        <th scope="col">Proximo Vencimento</th>
+        <th scope="col">Total em Aberto</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-item>
+      <tr>
+        <td>{{ item.creditCardName }}</td>
+        <td>{{ item.bankName }}</td>
+        <td>{{ item.openInvoicesCount }}</td>
+        <td>{{ item.nextDueDate | date:"dd/MM/yyyy" }}</td>
+        <td class="current-value">{{ item.openTotalAmount | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5">Nenhuma fatura em aberto encontrada.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

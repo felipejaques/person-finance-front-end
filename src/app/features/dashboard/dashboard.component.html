@@ -1,0 +1,28 @@
+<div class="page-header">
+  <h2>Dashboard Financeiro</h2>
+</div>
+
+<div class="filters">
+  <app-month-filter (filterChange)="onMonthFilterChange($event)"></app-month-filter>
+</div>
+
+<div class="kpi-grid">
+  <p-card header="Receitas">{{ summary.totalIncome | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</p-card>
+  <p-card header="Despesas">{{ summary.totalExpense | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</p-card>
+  <p-card header="Saldo">{{ summary.balance | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</p-card>
+</div>
+
+<p-card header="Evolucao de Gastos">
+  <p *ngIf="!loading">Periodo de {{ summary.startDate }} ate {{ summary.endDate }}.</p>
+  <p *ngIf="loading">Carregando resumo...</p>
+</p-card>
+
+<p-card header="Valor por Carteira">
+  <div class="wallet-chart-container" *ngIf="!loading; else chartStatus">
+    <p-chart type="bar" [data]="walletValuesChartData" [options]="walletValuesChartOptions"></p-chart>
+  </div>
+
+  <ng-template #chartStatus>
+    <p *ngIf="loading">Carregando grafico...</p>
+  </ng-template>
+</p-card>

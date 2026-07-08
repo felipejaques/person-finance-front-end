@@ -1,0 +1,30 @@
+<h2>Categorias</h2>
+
+<div class="form-grid">
+  <input pInputText type="text" placeholder="Nome" [(ngModel)]="form.name" />
+  <select [(ngModel)]="form.type">
+    <option *ngFor="let categoryType of categoryTypes" [value]="categoryType">{{ categoryType }}</option>
+  </select>
+  <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="createCategory()"></button>
+</div>
+
+<p-table [value]="categories" [paginator]="true" [rows]="10" [loading]="loading" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nome</th>
+      <th>Tipo</th>
+      <th>Status</th>
+      <th>Acoes</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-category>
+    <tr>
+      <td>{{ category.name }}</td>
+      <td>{{ category.type }}</td>
+      <td>{{ category.active ? "Ativo" : "Inativo" }}</td>
+      <td>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm" (click)="deleteCategory(category.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

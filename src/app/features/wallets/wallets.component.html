@@ -1,0 +1,93 @@
+<div class="page-header">
+  <h2>Carteiras</h2>
+  <button pButton type="button" label="Nova Carteira" icon="pi pi-plus" (click)="openModal()"></button>
+</div>
+
+<p-dialog
+  [(visible)]="showModal"
+  [header]="editingWalletId ? 'Editar Carteira' : 'Nova Carteira'"
+  [modal]="true"
+  [closable]="true"
+  [draggable]="false"
+  [resizable]="false"
+  styleClass="wallet-dialog"
+  (onHide)="cancelEditWallet()"
+>
+  <div class="modal-form">
+    <div class="modal-field">
+      <label for="wallet-name">Nome</label>
+      <input id="wallet-name" pInputText type="text" placeholder="Nome" [(ngModel)]="form.name" />
+    </div>
+
+    <div class="modal-field">
+      <label for="wallet-banks">Bancos</label>
+      <p-multiSelect
+        inputId="wallet-banks"
+        name="bankIds"
+        [options]="bankOptions"
+        [(ngModel)]="form.bankIds"
+        placeholder="Selecione os bancos"
+        [filter]="true"
+        filterPlaceholder="Buscar banco"
+        display="chip"
+        [style]="{ width: '100%' }"
+      ></p-multiSelect>
+    </div>
+
+    <div class="modal-field">
+      <label for="wallet-type">Tipo</label>
+      <input id="wallet-type" pInputText type="text" placeholder="Tipo" [(ngModel)]="form.type" />
+    </div>
+
+    <div class="modal-field">
+      <label for="wallet-balance">Saldo Inicial</label>
+      <input id="wallet-balance" pInputText type="number" placeholder="Saldo Inicial" [(ngModel)]="form.initialBalance" />
+    </div>
+  </div>
+
+  <p-footer>
+    <button
+      pButton
+      type="button"
+      [label]="editingWalletId ? 'Atualizar' : 'Salvar'"
+      [icon]="editingWalletId ? 'pi pi-pencil' : 'pi pi-check'"
+      (click)="submitWallet()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      label="Cancelar"
+      icon="pi pi-times"
+      class="p-button-secondary"
+      (click)="cancelEditWallet()"
+    ></button>
+  </p-footer>
+</p-dialog>
+
+<p-table [value]="wallets" [paginator]="true" [rows]="10" [loading]="loading" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col">Nome</th>
+      <th scope="col">Banco</th>
+      <th scope="col">Saldo Inicial</th>
+      <th scope="col">Acoes</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-wallet>
+    <tr>
+      <td>{{ wallet.name }}</td>
+      <td>{{ (wallet.bankNames && wallet.bankNames.length > 0 ? wallet.bankNames : (wallet.bankName ? [wallet.bankName] : [])).join(", ") }}</td>
+      <td>{{ wallet.initialBalance | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td class="wallet-actions">
+        <button
+          pButton
+          type="button"
+          icon="pi pi-pencil"
+          class="p-button-text p-button-sm"
+          (click)="startEditWallet(wallet)"
+        ></button>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm" (click)="deleteWallet(wallet.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

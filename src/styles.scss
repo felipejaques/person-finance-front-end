@@ -1,0 +1,261 @@
+@import "~primeng/resources/themes/nova-light/theme.css";
+@import "~primeng/resources/primeng.min.css";
+@import "~primeicons/primeicons.css";
+@import "~primeflex/primeflex.css";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+  background-color: #212328;
+  color: #e0e0e0;
+
+  app-root {
+    background: #212328;
+  }
+
+  // ── Generic PrimeNG utility classes ──────────────────────────────────────
+  .ui-widget,
+  .ui-widget-content {
+    background-color: #1e2128;
+    color: #e0e0e0;
+    border-color: #3a3d47;
+  }
+
+  .ui-widget-header {
+    background-color: #282c35 !important;
+    color: #e0e0e0 !important;
+    border-color: #3a3d47 !important;
+  }
+
+  .ui-state-default {
+    background-color: #282c35;
+    color: #c8cdd8;
+    border-color: #3a3d47;
+  }
+
+  .ui-state-hover,
+  .ui-state-focus {
+    background-color: #32363f !important;
+    color: #e0e0e0 !important;
+  }
+
+  // ── Menubar ───────────────────────────────────────────────────────────────
+  .ui-menubar {
+    background-color: #1a1d24;
+    border-color: #3a3d47;
+    color: #e0e0e0;
+
+    .ui-menuitem-link {
+      color: #c8cdd8;
+
+      &:hover {
+        background-color: #32363f;
+        color: #e0e0e0;
+      }
+    }
+
+    .ui-menuitem-text {
+      color: inherit;
+    }
+  }
+
+  // ── Panel ─────────────────────────────────────────────────────────────────
+  .ui-panel {
+    border-color: #3a3d47;
+
+    .ui-panel-titlebar {
+      background-color: #282c35 !important;
+      color: #e0e0e0 !important;
+      border-color: #3a3d47 !important;
+    }
+
+    .ui-panel-content {
+      background-color: #1e2128;
+      color: #e0e0e0;
+      border-color: #3a3d47;
+    }
+
+    .ui-panel-titlebar-icon {
+      color: #c8cdd8;
+
+      &:hover {
+        color: #e0e0e0;
+      }
+    }
+  }
+
+  // ── Table ─────────────────────────────────────────────────────────────────
+  .ui-table {
+    .ui-table-thead > tr > th {
+      background-color: #282c35 !important;
+      color: #e0e0e0 !important;
+      border-color: #3a3d47 !important;
+    }
+
+    .ui-table-tbody > tr {
+      background-color: #1e2128;
+      color: #e0e0e0;
+      border-color: #3a3d47;
+
+      &:nth-child(even) {
+        background-color: #22262e;
+      }
+
+      &:hover {
+        background-color: #2a2e38 !important;
+        color: #e0e0e0 !important;
+      }
+
+      > td {
+        border-color: #3a3d47;
+      }
+    }
+
+    .ui-table-tfoot > tr > td {
+      background-color: #282c35;
+      color: #e0e0e0;
+      border-color: #3a3d47;
+    }
+  }
+
+  // ── Paginator ─────────────────────────────────────────────────────────────
+  .ui-paginator {
+    background-color: #1e2128;
+    color: #c8cdd8;
+    border-color: #3a3d47;
+
+    .ui-paginator-page,
+    .ui-paginator-first,
+    .ui-paginator-last,
+    .ui-paginator-prev,
+    .ui-paginator-next {
+      color: #c8cdd8;
+
+      &:not(.ui-state-disabled):hover {
+        background-color: #32363f;
+        color: #e0e0e0;
+      }
+
+      &.ui-state-active {
+        background-color: #4a7cdc;
+        color: #fff;
+        border-color: #4a7cdc;
+      }
+    }
+  }
+
+  // ── Dialog ────────────────────────────────────────────────────────────────
+  .ui-dialog {
+    background-color: #1e2128;
+    color: #e0e0e0;
+    border-color: #3a3d47;
+
+    .ui-dialog-titlebar {
+      background-color: #282c35 !important;
+      color: #e0e0e0 !important;
+      border-color: #3a3d47 !important;
+    }
+
+    .ui-dialog-content {
+      background-color: #1e2128;
+      color: #e0e0e0;
+    }
+
+    .ui-dialog-footer {
+      background-color: #1e2128;
+      border-color: #3a3d47;
+    }
+
+    .ui-dialog-titlebar-close {
+      color: #c8cdd8;
+
+      &:hover {
+        color: #e0e0e0;
+      }
+    }
+  }
+
+  // ── Inputs ────────────────────────────────────────────────────────────────
+  .ui-inputtext {
+    background-color: #282c35;
+    color: #e0e0e0;
+    border-color: #4a4e5a;
+
+    &:enabled:hover,
+    &:enabled:focus {
+      border-color: #6c8ebf;
+    }
+  }
+
+  // ── Dropdown ──────────────────────────────────────────────────────────────
+  .ui-dropdown {
+    background-color: #282c35;
+    border-color: #4a4e5a;
+
+    .ui-dropdown-label {
+      background-color: #282c35;
+      color: #e0e0e0;
+    }
+
+    .ui-dropdown-trigger {
+      background-color: #282c35;
+      color: #c8cdd8;
+    }
+
+    &:not(.ui-state-disabled):hover {
+      border-color: #6c8ebf;
+    }
+
+    .ui-dropdown-panel {
+      background-color: #282c35;
+      border-color: #4a4e5a;
+
+      .ui-dropdown-items {
+        .ui-dropdown-item {
+          color: #e0e0e0;
+
+          &:hover,
+          &.ui-state-highlight {
+            background-color: #32363f;
+            color: #e0e0e0;
+          }
+        }
+      }
+    }
+  }
+
+  // ── Toolbar ───────────────────────────────────────────────────────────────
+  .ui-toolbar {
+    background-color: #1e2128;
+    border-color: #3a3d47;
+    color: #e0e0e0;
+  }
+
+  // ── Card ──────────────────────────────────────────────────────────────────
+  .ui-card {
+    background-color: #1e2128;
+    border-color: #3a3d47;
+    color: #e0e0e0;
+
+    .ui-card-title {
+      color: #e0e0e0;
+    }
+  }
+
+  // ── Toggle button ─────────────────────────────────────────────────────────
+  .theme-toggle {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #e0e0e0;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+

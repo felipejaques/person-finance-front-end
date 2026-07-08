@@ -1,0 +1,134 @@
+<div class="page-header">
+  <h2>Transações</h2>
+  <div class="header-actions">
+    <button pButton type="button" label="Adicionar" icon="pi pi-plus" class="p-button-success"
+      (click)="openCreateModal()"></button>
+  </div>
+</div>
+
+<p-panel styleClass="filters-panel" header="Filtros" [toggleable]="true" [collapsed]="true">
+  <div class="filter-grid">
+    <div class="month-filter-cell">
+      <app-month-filter (filterChange)="onMonthFilterChange($event)"></app-month-filter>
+    </div>
+    <label class="sr-only" for="filter-wallet">Carteira</label>
+    <select id="filter-wallet" [(ngModel)]="filters.walletId">
+      <option [ngValue]="undefined">Todas as carteiras</option>
+      <option *ngFor="let wallet of wallets" [value]="wallet.id">{{ wallet.name }}</option>
+    </select>
+    <label class="sr-only" for="filter-category">Categoria</label>
+    <select id="filter-category" [(ngModel)]="filters.categoryId">
+      <option [ngValue]="undefined">Todas as categorias</option>
+      <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+    </select>
+    <label class="sr-only" for="filter-type">Tipo</label>
+    <select id="filter-type" [(ngModel)]="filters.type">
+      <option [ngValue]="undefined">Todos os tipos</option>
+      <option value="ENTRADA">ENTRADA</option>
+      <option value="SAIDA">SAIDA</option>
+    </select>
+  </div>
+  <button pButton type="button" label="Filtrar" icon="pi pi-search" (click)="loadTransactions()"></button>
+
+</p-panel>
+
+
+<p-dialog header="Nova Transação" [(visible)]="createModalVisible" [modal]="true" [dismissableMask]="true"
+  [appendTo]="'body'" [baseZIndex]="10000" [style]="{ width: '50rem' }">
+  <div class="form-grid">
+    <label class="sr-only" for="create-wallet">Carteira</label>
+    <select id="create-wallet" [(ngModel)]="form.walletId">
+      <option *ngFor="let wallet of wallets" [value]="wallet.id">{{ wallet.name }}</option>
+    </select>
+    <label class="sr-only" for="create-category">Categoria</label>
+    <select id="create-category" [(ngModel)]="form.categoryId">
+      <option *ngFor="let category of categories" [value]="category.id">{{ category.name }} ({{ category.type }})
+      </option>
+    </select>
+    <label class="sr-only" for="create-type">Tipo</label>
+    <select id="create-type" [(ngModel)]="form.type">
+      <option value="ENTRADA">ENTRADA</option>
+      <option value="SAIDA">SAIDA</option>
+    </select>
+    <label class="sr-only" for="create-value">Valor</label>
+    <input id="create-value" type="number" [(ngModel)]="form.value" placeholder="Valor" />
+    <label class="sr-only" for="create-transaction-date">Data</label>
+    <input id="create-transaction-date" type="date" [(ngModel)]="form.transactionDate" />
+    <label class="sr-only" for="create-description">Descricao</label>
+    <input id="create-description" pInputText type="text" [(ngModel)]="form.description" placeholder="Descricao" />
+    <label class="checkbox-field">
+      <input type="checkbox" [(ngModel)]="form.settled" />
+      Liquidada
+    </label>
+  </div>
+
+  <p-footer>
+    <button pButton type="button" label="Salvar" icon="pi pi-check" (click)="createTransaction()"></button>
+    <button pButton type="button" label="Cancelar" class="p-button-text" (click)="closeCreateModal()"></button>
+  </p-footer>
+</p-dialog>
+
+<p-dialog header="Editar movimentacao" [(visible)]="editModalVisible" [modal]="true" [dismissableMask]="true"
+  [appendTo]="'body'" [baseZIndex]="10000" [style]="{ width: '50rem' }">
+  <div class="form-grid">
+    <label class="sr-only" for="edit-wallet">Carteira</label>
+    <select id="edit-wallet" [(ngModel)]="form.walletId">
+      <option *ngFor="let wallet of wallets" [value]="wallet.id">{{ wallet.name }}</option>
+    </select>
+    <label class="sr-only" for="edit-category">Categoria</label>
+    <select id="edit-category" [(ngModel)]="form.categoryId">
+      <option *ngFor="let category of categories" [value]="category.id">{{ category.name }} ({{ category.type }})
+      </option>
+    </select>
+    <label class="sr-only" for="edit-type">Tipo</label>
+    <select id="edit-type" [(ngModel)]="form.type">
+      <option value="ENTRADA">ENTRADA</option>
+      <option value="SAIDA">SAIDA</option>
+    </select>
+    <label class="sr-only" for="edit-value">Valor</label>
+    <input id="edit-value" type="number" [(ngModel)]="form.value" placeholder="Valor" />
+    <label class="sr-only" for="edit-transaction-date">Data</label>
+    <input id="edit-transaction-date" type="date" [(ngModel)]="form.transactionDate" />
+    <label class="sr-only" for="edit-description">Descricao</label>
+    <input id="edit-description" pInputText type="text" [(ngModel)]="form.description" placeholder="Descricao" />
+    <label class="checkbox-field">
+      <input type="checkbox" [(ngModel)]="form.settled" />
+      Liquidada
+    </label>
+  </div>
+
+  <p-footer>
+    <button pButton type="button" label="Cancelar" class="p-button-text" (click)="closeEditModal()"></button>
+    <button pButton type="button" label="Salvar alteracoes" icon="pi pi-check" (click)="updateTransaction()"></button>
+  </p-footer>
+</p-dialog>
+
+<p-table [value]="transactions" [paginator]="true" [rows]="10" [loading]="loading" responsiveLayout="scroll">
+  <ng-template pTemplate="header">
+    <tr>
+      <th scope="col">Data</th>
+      <th scope="col">Tipo</th>
+      <th scope="col">Categoria</th>
+      <th scope="col">Carteira</th>
+      <th scope="col">Valor</th>
+      <th scope="col">Liquidado</th>
+      <th scope="col">Ações</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-transaction>
+    <tr>
+      <td>{{ transaction.transactionDate }}</td>
+      <td>{{ transaction.type }}</td>
+      <td>{{ transaction.categoryName }}</td>
+      <td>{{ transaction.walletName }}</td>
+      <td>{{ transaction.value | currency:"BRL":"symbol":"1.2-2":"pt-BR" }}</td>
+      <td>{{ transaction.settled ? "Sim" : "Nao" }}</td>
+      <td class="actions-cell">
+        <button pButton type="button" icon="pi pi-pencil" class="p-button-warning p-button-sm"
+          (click)="openEditModal(transaction)"></button>
+        <button pButton type="button" icon="pi pi-trash" class="p-button-danger p-button-sm"
+          (click)="deleteTransaction(transaction.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
